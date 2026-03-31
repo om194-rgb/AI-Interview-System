@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Feedback - Real-Time Interview AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .interview-progress {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .progress-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .progress-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        
+        .feedback-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 900px;
+            padding: 50px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        
+        .feedback-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .question-indicator {
+            font-size: 18px;
+            color: #64748b;
+            background-color: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .question-review {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .question-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .metric-card {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .metric-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .metric-score {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e40af;
+        }
+        
+        .metric-stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .star {
+            color: #cbd5e1;
+            font-size: 22px;
+        }
+        
+        .star.filled {
+            color: #f59e0b;
+        }
+        
+        .metric-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .metric-fill.relevance {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            width: 80%;
+        }
+        
+        .metric-fill.clarity {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            width: 60%;
+        }
+        
+        .metric-fill.confidence {
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            width: 70%;
+        }
+        
+        .metric-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        
+        /* Feedback Sections */
+        .feedback-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feedback-section {
+            background-color: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #3b82f6;
+        }
+        
+        .key-feedback-list {
+            list-style-type: none;
+        }
+        
+        .key-feedback-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .key-feedback-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .key-feedback-list li:before {
+            content: '•';
+            color: #3b82f6;
+            font-size: 24px;
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .suggestion-box {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            margin-top: 10px;
+        }
+        
+        .suggestion-box p {
+            font-style: italic;
+            color: #1e40af;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* Improvement Tips */
+        .improvement-tips {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .improvement-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tip-card {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #dbeafe;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .tip-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .tip-content p {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .action-button {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .action-button.secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+        
+        .action-button.secondary:hover {
+            background-color: #e2e8f0;
+        }
+        
+        .action-button.primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.25);
+        }
+        
+        .action-button.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .action-button.primary:active {
+            transform: translateY(0);
+        }
+        
+        /* AI Insight */
+        .ai-insight {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .ai-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .ai-message {
+            flex: 1;
+        }
+        
+        .ai-message p {
+            color: #475569;
+            font-size: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        /* Animation for metric bars */
+        @keyframes fillBar {
+            from { width: 0%; }
+            to { width: var(--target-width); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .feedback-container {
+                padding: 30px;
+            }
+            
+            .feedback-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .feedback-title {
+                font-size: 28px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .feedback-container {
+                padding: 20px;
+            }
+            
+            .feedback-title {
+                font-size: 24px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div class="logo-text">InterviewAI</div>
+                </a>
+                
+                <div class="interview-progress">
+                    <div class="progress-item">
+                        <div class="progress-label">Question</div>
+                        <div class="progress-value">1 of 5</div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">Overall Score</div>
+                        <div class="progress-value">7.2/10</div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">Time</div>
+                        <div class="progress-value">02:45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="feedback-container">
+                <!-- Feedback Header -->
+                <div class="feedback-header">
+                    <h1 class="feedback-title">Feedback – Question 1</h1>
+                    <div class="question-indicator">Technical Interview</div>
+                </div>
+                
+                <!-- Question Review -->
+                <div class="question-review">
+                    <div class="question-label">Question Asked</div>
+                    <div class="question-text">"Can you explain the difference between a list and a tuple in Python, and when you would use each?"</div>
+                </div>
+                
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Relevance</div>
+                            <div class="metric-score">8/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="relevanceStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar">
+                            <div class="metric-fill relevance" id="relevanceBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">How well your answer addressed the question</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Clarity</div>
+                            <div class="metric-score">6/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="clarityStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar">
+                            <div class="metric-fill clarity" id="clarityBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">How clearly you communicated your answer</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Confidence</div>
+                            <div class="metric-score">7/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="confidenceStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar">
+                            <div class="metric-fill confidence" id="confidenceBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">Confidence level in your delivery</div>
+                    </div>
+                </div>
+                
+                <!-- Feedback Sections -->
+                <div class="feedback-sections">
+                    <!-- Key Feedback -->
+                    <div class="feedback-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-bullseye"></i>
+                            Key Feedback
+                        </h3>
+                        
+                        <ul class="key-feedback-list">
+                            <li>Good explanation of the basic differences between lists and tuples</li>
+                            <li>Clearly mentioned mutability as the key distinction</li>
+                            <li>Could provide more specific use cases for tuples</li>
+                            <li>Try to give concrete examples from your experience</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Suggested Improvement -->
+                    <div class="feedback-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-lightbulb"></i>
+                            Suggested Improvement
+                        </h3>
+                        
+                        <div class="suggestion-box">
+                            <p>"You could mention immutability in tuples makes them suitable for dictionary keys, and that lists are better for collections that need to change. For example, use tuples for coordinates (x, y) and lists for shopping cart items."</p>
+                        </div>
+                        
+                        <!-- Improvement Tips -->
+                        <div class="improvement-tips">
+                            <div class="tip-card">
+                                <div class="tip-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Add Code Examples</h4>
+                                    <p>Include brief code snippets to illustrate the differences in practice.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Real-World Context</h4>
+                                    <p>Connect your answer to actual projects you've worked on.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Insight -->
+                <div class="ai-insight">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-message">
+                        <p><strong>AI Insight:</strong> Your answer covered the fundamental differences well. To improve, focus on giving specific examples of when you've used each data structure in real projects. Interviewers appreciate practical experience over theoretical knowledge.</p>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-button secondary" id="reviewAnswerBtn">
+                        <i class="fas fa-redo"></i>
+                        Review Answer
+                    </button>
+                    
+                    <button class="action-button primary" id="nextQuestionBtn">
+                        <i class="fas fa-arrow-right"></i>
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">InterviewAI</div>
+                <p class="copyright">© 2023 InterviewAI. All rights reserved. Real-Time Interview Practice with AI Feedback.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate metric bars on load
+            animateMetricBars();
+            
+            // Set up event listeners
+            document.getElementById('nextQuestionBtn').addEventListener('click', nextQuestion);
+            document.getElementById('reviewAnswerBtn').addEventListener('click', reviewAnswer);
+            
+            // Update stars based on scores
+            updateStars(8, 'relevance');
+            updateStars(6, 'clarity');
+            updateStars(7, 'confidence');
+        });
+        
+        // Animate metric bars
+        function animateMetricBars() {
+            // Set initial width to 0
+            const bars = document.querySelectorAll('.metric-fill');
+            bars.forEach(bar => {
+                const computedStyle = window.getComputedStyle(bar);
+                const targetWidth = computedStyle.width;
+                bar.style.width = '0%';
+                
+                // Animate to target width
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        }
+        
+        // Update star display based on score
+        function updateStars(score, metric) {
+            const starsContainer = document.getElementById(`${metric}Stars`);
+            const stars = starsContainer.querySelectorAll('.star');
+            
+            // Calculate how many stars should be filled
+            const filledStars = Math.round(score / 2); // Score out of 10, stars out of 5
+            
+            // Update stars
+            stars.forEach((star, index) => {
+                if (index < filledStars) {
+                    star.classList.add('filled');
+                    star.classList.remove('far');
+                    star.classList.add('fas');
+                } else {
+                    star.classList.remove('filled');
+                    star.classList.add('far');
+                    star.classList.remove('fas');
+                }
+            });
+        }
+        
+        // Next Question button handler
+        function nextQuestion() {
+            const button = document.getElementById('nextQuestionBtn');
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading Next Question...';
+            button.disabled = true;
+            
+            // Simulate loading
+            setTimeout(() => {
+                // In a real application, navigate to the next question
+                // window.location.href = '/interview?question=2';
+                
+                // For demo, show a message
+                alert('Moving to Question 2 of 5...');
+                
+                // Reset button
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // Update UI for next question (demo only)
+                updateForNextQuestion();
+            }, 1500);
+        }
+        
+        // Review Answer button handler
+        function reviewAnswer() {
+            // Show the answer review modal or page
+            alert('Showing your recorded answer for review. This would replay your audio/video in a real application.');
+            
+            // In a real application, you might:
+            // 1. Show a modal with the recorded answer
+            // 2. Play back the audio/video
+            // 3. Show the transcript
+        }
+        
+        // Demo function to update UI for next question
+        function updateForNextQuestion() {
+            // Update question number
+            document.querySelector('.feedback-title').textContent = 'Feedback – Question 2';
+            document.querySelector('.question-indicator').textContent = 'Technical Interview';
+            document.querySelector('.progress-value').textContent = '2 of 5';
+            
+            // Update question text
+            document.querySelector('.question-text').textContent = '"Explain the concept of recursion and provide an example of when you would use it in software development."';
+            
+            // Update scores (randomized for demo)
+            const relevanceScore = Math.floor(Math.random() * 3) + 7; // 7-9
+            const clarityScore = Math.floor(Math.random() * 4) + 5; // 5-8
+            const confidenceScore = Math.floor(Math.random() * 3) + 6; // 6-8
+            
+            // Update metric scores
+            document.querySelectorAll('.metric-score')[0].textContent = `${relevanceScore}/10`;
+            document.querySelectorAll('.metric-score')[1].textContent = `${clarityScore}/10`;
+            document.querySelectorAll('.metric-score')[2].textContent = `${confidenceScore}/10`;
+            
+            // Update overall score
+            const overallScore = ((relevanceScore + clarityScore + confidenceScore) / 3).toFixed(1);
+            document.querySelectorAll('.progress-value')[1].textContent = `${overallScore}/10`;
+            
+            // Update stars
+            updateStars(relevanceScore, 'relevance');
+            updateStars(clarityScore, 'clarity');
+            updateStars(confidenceScore, 'confidence');
+            
+            // Update metric bars
+            const bars = document.querySelectorAll('.metric-fill');
+            bars[0].style.width = `${relevanceScore * 10}%`;
+            bars[1].style.width = `${clarityScore * 10}%`;
+            bars[2].style.width = `${confidenceScore * 10}%`;
+            
+            // Update feedback points (simplified for demo)
+            const feedbackList = document.querySelector('.key-feedback-list');
+            feedbackList.innerHTML = `
+                <li>Good understanding of recursion basics</li>
+                <li>Clear explanation of base case importance</li>
+                <li>Could mention stack overflow risks</li>
+                <li>Provide a more complex real-world example</li>
+            `;
+            
+            // Update suggestion
+            document.querySelector('.suggestion-box p').textContent = '"You could mention how recursion is used in algorithms like binary search trees or traversing directory structures. For example, calculating factorial is classic, but tree traversal shows practical application."';
+            
+            // Update AI insight
+            document.querySelector('.ai-message p').innerHTML = '<strong>AI Insight:</strong> Good foundational explanation. Consider discussing the trade-offs between recursion and iteration, especially regarding memory usage (call stack) and when one approach is preferable over the other.';
+        }
+    </script>
+</body>
+</html>

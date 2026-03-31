@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Interview AI - Practice Interviews with AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - Fixed across all pages */
+        header {
+            padding: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        nav a:hover {
+            color: #3b82f6;
+        }
+        
+        .nav-active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-secondary {
+            padding: 10px 20px;
+            background-color: #f1f5f9;
+            color: #475569;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+        
+        /* Page Container */
+        .page-container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Page Content - All pages will be in this container */
+        .page-content {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: none;
+        }
+        
+        .page-content.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-tagline {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #94a3b8;
+        }
+        
+        .footer-features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 200px;
+        }
+        
+        .footer-feature i {
+            font-size: 24px;
+            color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-feature span {
+            font-weight: 600;
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        /* Common Button Styles */
+        .cta-button {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .cta-button:active {
+            transform: translateY(0);
+        }
+        
+        .action-button {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .action-button.secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .action-button.secondary:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .action-button.primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.25);
+        }
+        
+        .action-button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Page-specific styles will be added below */
+        
+        /* Page 1: Landing Page Styles */
+        .hero {
+            padding: 80px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            max-width: 800px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #64748b;
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #3b82f6;
+            font-size: 28px;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+        
+        .feature-desc {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        /* Page 2: Interview Setup Page Styles */
+        .setup-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 800px;
+            padding: 50px;
+            border: 1px solid #e2e8f0;
+            margin: 40px auto;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .setup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .form-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-label i {
+            color: #3b82f6;
+            font-size: 20px;
+            width: 24px;
+        }
+        
+        .dropdown {
+            position: relative;
+            width: 100%;
+        }
+        
+        .dropdown-select {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #334155;
+            cursor: pointer;
+            appearance: none;
+            transition: all 0.3s;
+        }
+        
+        .dropdown-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .dropdown::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 12px 20px;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .radio-option:hover {
+            border-color: #c7d2fe;
+            background-color: #f1f5f9;
+        }
+        
+        .radio-option.selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .radio-input {
+            display: none;
+        }
+        
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .radio-option.selected .radio-custom {
+            border-color: #3b82f6;
+            background-color: #3b82f6;
+        }
+        
+        .radio-custom::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: white;
+            display: none;
+        }
+        
+        .radio-option.selected .radio-custom::after {
+            display: block;
+        }
+        
+        .radio-text {
+            font-weight: 500;
+            color: #334155;
+        }
+        
+        .radio-option.selected .radio-text {
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        .questions-slider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 5px;
+        }
+        
+        .slider-value {
+            min-width: 60px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #1e40af;
+        }
+        
+        .slider-container {
+            flex: 1;
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .slider-track {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .slider-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            border-radius: 4px;
+            width: 60%;
+        }
+        
+        .slider-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+            border: 3px solid white;
+        }
+        
+        .slider-marks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            padding: 0 5px;
+        }
+        
+        .slider-mark {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .slider-mark.active {
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Page 3: Interview Question Page Styles */
+        .interview-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            height: 100%;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .interview-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .panel-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            color: #3b82f6;
+        }
+        
+        .question-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-number {
+            font-size: 14px;
+            color: #64748b;
+            background-color: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        
+        .question-time {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #1e293b;
+            padding: 20px 0;
+        }
+        
+        .recording-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        .recording-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .recording-indicator {
+            width: 12px;
+            height: 12px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .record-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .record-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(239, 68, 68, 0.4);
+        }
+        
+        .record-button.recording {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .record-time {
+            font-size: 18px;
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        .answer-transcript {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 150px;
+            border: 1px solid #e2e8f0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #475569;
+            margin-top: 20px;
+        }
+        
+        .transcript-placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+        
+        /* AI Feedback Section */
+        .ai-feedback {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .ai-typing {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #94a3b8;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+        
+        .feedback-content {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            min-height: 150px;
+        }
+        
+        .feedback-placeholder {
+            color: #64748b;
+            font-style: italic;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .scoring-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .metric {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .metric-score {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .metric-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            border-radius: 4px;
+            width: 75%;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .progress-container {
+            margin-top: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            border-radius: 5px;
+            width: 20%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Page 4: Real-Time Feedback Page Styles */
+        .feedback-container-single {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 900px;
+            padding: 50px;
+            border: 1px solid #e2e8f0;
+            margin: 40px auto;
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        
+        .feedback-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .question-indicator {
+            font-size: 18px;
+            color: #64748b;
+            background-color: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .question-review {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .question-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .question-text-small {
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .metric-card {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .metric-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .metric-score-feedback {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e40af;
+        }
+        
+        .metric-stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .star {
+            color: #cbd5e1;
+            font-size: 22px;
+        }
+        
+        .star.filled {
+            color: #f59e0b;
+        }
+        
+        .metric-bar-feedback {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .metric-fill-feedback {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .metric-fill-feedback.relevance {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            width: 80%;
+        }
+        
+        .metric-fill-feedback.clarity {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            width: 60%;
+        }
+        
+        .metric-fill-feedback.confidence {
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            width: 70%;
+        }
+        
+        .metric-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        
+        .feedback-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feedback-section {
+            background-color: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #3b82f6;
+        }
+        
+        .key-feedback-list {
+            list-style-type: none;
+        }
+        
+        .key-feedback-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .key-feedback-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .key-feedback-list li:before {
+            content: '•';
+            color: #3b82f6;
+            font-size: 24px;
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .suggestion-box {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            margin-top: 10px;
+        }
+        
+        .suggestion-box p {
+            font-style: italic;
+            color: #1e40af;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .improvement-tips {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .improvement-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tip-card {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #dbeafe;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .tip-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .tip-content p {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* Page 5: Final Results Dashboard Styles */
+        .results-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            padding: 50px;
+            border: 1px solid #e2e8f0;
+            margin: 40px auto;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .results-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .results-subtitle {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .overall-score-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 20px;
+            border: 1px solid #dbeafe;
+        }
+        
+        .score-label {
+            font-size: 20px;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        
+        .score-container {
+            display: inline-block;
+            position: relative;
+            margin: 0 auto 20px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 0% 78%, #e2e8f0 78% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .score-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1e40af;
+            line-height: 1;
+        }
+        
+        .score-total {
+            font-size: 20px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .score-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 10px;
+        }
+        
+        .assessment-sections {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .assessment-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .assessment-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+        
+        .assessment-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .assessment-title i {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .strengths-title i {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+        
+        .weaknesses-title i {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .assessment-list {
+            list-style-type: none;
+        }
+        
+        .assessment-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .assessment-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .assessment-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .strength-icon {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+        
+        .weakness-icon {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .assessment-text {
+            flex: 1;
+        }
+        
+        .assessment-item-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .assessment-item-desc {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .suggestions-section {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .suggestions-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .suggestions-title i {
+            color: #3b82f6;
+        }
+        
+        .suggestions-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .suggestions-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .suggestion-item {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+        }
+        
+        .suggestion-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .suggestion-item p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .metrics-section {
+            margin-bottom: 50px;
+        }
+        
+        .metrics-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .metrics-title i {
+            color: #3b82f6;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 1024px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .metric-card-small {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .metric-card-small:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        
+        .metric-score-small {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        
+        .metric-bar-small {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .metric-fill-small {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+        }
+        
+        /* Page 6: Interview History Styles */
+        .history-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            padding: 50px;
+            border: 1px solid #e2e8f0;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        
+        .history-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .history-subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        
+        .history-table th {
+            background-color: #f8fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        
+        .history-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .score-high {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .score-medium {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .score-low {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .view-button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .view-button:hover {
+            background-color: #2563eb;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .page-button {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-button:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .page-button.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .features {
+                gap: 20px;
+            }
+            
+            .feature {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .setup-container, .feedback-container-single, .results-container, .history-container {
+                padding: 30px;
+            }
+            
+            .page-title, .feedback-title, .results-title, .history-title {
+                font-size: 28px;
+            }
+            
+            .score-circle {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .score-circle-inner {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .score-number {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+            
+            .setup-container, .feedback-container-single, .results-container, .history-container {
+                padding: 20px;
+            }
+            
+            .page-title, .feedback-title, .results-title, .history-title {
+                font-size: 24px;
+            }
+            
+            .form-label {
+                font-size: 16px;
+            }
+            
+            .history-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header - Fixed Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="goToHome">
+                    <div class="logo-icon">AI</div>
+                    <div class="logo-text">InterviewAI</div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="setup">Interview</a></li>
+                        <li><a href="#" class="nav-link" data-page="history">History</a></li>
+                        <li><a href="#" class="nav-link" data-page="features">Features</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn-secondary" id="loginBtn">Log In</button>
+                    <button class="btn-secondary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Container - All pages go here -->
+    <div class="page-container container">
+        <!-- Page 1: Landing/Home Page -->
+        <div id="home-page" class="page-content active">
+            <section class="hero">
+                <p class="tagline">AI-Powered Interview Practice Platform</p>
+                <h1>Practice Interviews with <span class="highlight">Real-Time AI</span></h1>
+                <p class="subtitle">Improve your confidence and communication skills with our AI-powered interview simulator. Get instant feedback and personalized coaching to ace your next interview.</p>
+                
+                <button class="cta-button" id="startInterviewHome">
+                    <i class="fas fa-microphone"></i>
+                    Start Interview Now
+                </button>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Voice-Based Practice</h3>
+                        <p class="feature-desc">Practice with realistic voice interactions that simulate real interview scenarios.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">AI Feedback & Scoring</h3>
+                        <p class="feature-desc">Receive detailed feedback on your answers, delivery, and overall performance.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Real-Time Evaluation</h3>
+                        <p class="feature-desc">Get instant evaluation of your responses with suggestions for improvement.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Demo Preview -->
+            <section>
+                <div class="panel-card" style="margin: 40px 0;">
+                    <h2 class="panel-title" style="text-align: center; font-size: 32px;">
+                        <i class="fas fa-robot"></i>
+                        Experience AI-Powered Interview Practice
+                    </h2>
+                    
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="font-size: 24px; margin-bottom: 20px; color: #1e293b;">How It Works</h3>
+                            <p style="color: #64748b; margin-bottom: 20px;">Our advanced AI analyzes your responses in real-time, providing feedback on content, clarity, confidence, and communication skills.</p>
+                            <p style="color: #64748b; margin-bottom: 30px;">Practice with a wide range of interview questions tailored to your industry and experience level.</p>
+                            
+                            <div style="display: flex; gap: 20px; margin-top: 30px;">
+                                <div style="text-align: center; padding: 15px; background-color: #f8fafc; border-radius: 10px; flex: 1;">
+                                    <div style="font-size: 28px; font-weight: 700; color: #1e40af;">95%</div>
+                                    <div style="font-size: 14px; color: #64748b;">Users Feel More Confident</div>
+                                </div>
+                                <div style="text-align: center; padding: 15px; background-color: #f8fafc; border-radius: 10px; flex: 1;">
+                                    <div style="font-size: 28px; font-weight: 700; color: #1e40af;">24/7</div>
+                                    <div style="font-size: 14px; color: #64748b;">Available Practice</div>
+                                </div>
+                                <div style="text-align: center; padding: 15px; background-color: #f8fafc; border-radius: 10px; flex: 1;">
+                                    <div style="font-size: 28px; font-weight: 700; color: #1e40af;">50+</div>
+                                    <div style="font-size: 14px; color: #64748b;">Industries Covered</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="flex: 1; min-width: 300px; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px;">
+                            <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; animation: pulse 2s infinite;">
+                                <i class="fas fa-robot" style="font-size: 50px; color: white;"></i>
+                            </div>
+                            <h3 style="font-size: 22px; font-weight: 700; color: #1e293b; margin-bottom: 10px;">AI Interviewer Ready</h3>
+                            <p style="color: #64748b; text-align: center;">Click "Start Interview" to begin your practice session</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page 2: Interview Setup Page -->
+        <div id="setup-page" class="page-content">
+            <div class="setup-container">
+                <h1 class="page-title">Interview Setup</h1>
+                <p class="page-subtitle">Customize your practice interview to match your goals</p>
+                
+                <form class="setup-form" id="interviewSetupForm">
+                    <!-- Select Role -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-briefcase"></i>
+                            Select Role:
+                        </label>
+                        <div class="dropdown">
+                            <select class="dropdown-select" id="roleSelect">
+                                <option value="software-developer">Software Developer</option>
+                                <option value="data-scientist">Data Scientist</option>
+                                <option value="product-manager">Product Manager</option>
+                                <option value="ux-designer">UX Designer</option>
+                                <option value="devops-engineer">DevOps Engineer</option>
+                                <option value="qa-engineer">QA Engineer</option>
+                                <option value="mobile-developer">Mobile Developer</option>
+                                <option value="frontend-developer">Frontend Developer</option>
+                                <option value="backend-developer">Backend Developer</option>
+                                <option value="fullstack-developer">Full Stack Developer</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Interview Type -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-comments"></i>
+                            Interview Type:
+                        </label>
+                        <div class="radio-group" id="interviewTypeGroup">
+                            <label class="radio-option selected">
+                                <input type="radio" name="interviewType" value="technical" class="radio-input" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Technical</span>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="interviewType" value="hr" class="radio-input">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">HR</span>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="interviewType" value="behavioral" class="radio-input">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Behavioral</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Difficulty Level -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-chart-line"></i>
+                            Difficulty Level:
+                        </label>
+                        <div class="radio-group" id="difficultyGroup">
+                            <label class="radio-option selected">
+                                <input type="radio" name="difficulty" value="easy" class="radio-input" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Easy</span>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="medium" class="radio-input">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Medium</span>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="hard" class="radio-input">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Hard</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Number of Questions -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-question-circle"></i>
+                            Number of Questions:
+                        </label>
+                        
+                        <div class="questions-slider">
+                            <div class="slider-value" id="questionValue">5</div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-track">
+                                    <div class="slider-fill" id="sliderFill"></div>
+                                    <div class="slider-thumb" id="sliderThumb"></div>
+                                </div>
+                                
+                                <div class="slider-marks">
+                                    <span class="slider-mark active">5</span>
+                                    <span class="slider-mark">10</span>
+                                    <span class="slider-mark">15</span>
+                                    <span class="slider-mark">20</span>
+                                    <span class="slider-mark">25</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="range" min="5" max="25" step="5" value="5" class="slider-input" id="questionSlider" style="display: none;">
+                    </div>
+                    
+                    <!-- AI Assistant Message -->
+                    <div style="display: flex; align-items: center; gap: 15px; background-color: #f0f9ff; border-radius: 12px; padding: 20px; margin-top: 30px; border-left: 4px solid #3b82f6;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <p style="color: #475569; font-size: 15px;"><strong>AI Assistant Tip:</strong> Based on your selected role and interview type, I'll generate relevant questions to help you practice. The difficulty level will adjust the complexity of questions you'll receive.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Start Button -->
+                    <div style="display: flex; justify-content: center; margin-top: 40px;">
+                        <button type="button" class="cta-button" id="startInterviewBtn">
+                            <i class="fas fa-play-circle"></i>
+                            Start Interview
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page 3: Interview Question Page -->
+        <div id="question-page" class="page-content">
+            <!-- Interview Info Bar -->
+            <div style="background-color: white; border-radius: 12px; padding: 15px 20px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div style="display: flex; gap: 30px;">
+                    <div>
+                        <div style="font-size: 12px; color: #64748b; text-transform: uppercase;">Role</div>
+                        <div style="font-size: 16px; font-weight: 700; color: #1e293b;" id="currentRole">Software Developer</div>
+                    </div>
+                    
+                    <div>
+                        <div style="font-size: 12px; color: #64748b; text-transform: uppercase;">Type</div>
+                        <div style="font-size: 16px; font-weight: 700; color: #1e293b;" id="interviewTypeDisplay">Technical</div>
+                    </div>
+                    
+                    <div>
+                        <div style="font-size: 12px; color: #64748b; text-transform: uppercase;">Difficulty</div>
+                        <div style="font-size: 16px; font-weight: 700; color: #1e293b;" id="difficultyLevelDisplay">Medium</div>
+                    </div>
+                </div>
+                
+                <div style="font-size: 28px; font-weight: 700; color: #3b82f6; background-color: #eff6ff; padding: 8px 20px; border-radius: 10px; border: 2px solid #dbeafe;" id="interviewTimer">00:00</div>
+            </div>
+            
+            <div class="interview-container">
+                <!-- Left Panel: Question & Answer -->
+                <div class="left-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <i class="fas fa-question-circle"></i>
+                            Interview Question
+                        </h2>
+                        
+                        <div class="question-container">
+                            <div class="question-header">
+                                <div class="question-number" id="questionNumber">Question 1 of 5</div>
+                                <div class="question-time">Recommended time: 2-3 minutes</div>
+                            </div>
+                            
+                            <div class="question-text" id="currentQuestion">
+                                Can you explain the concept of object-oriented programming and its main principles? How have you applied these principles in your recent projects?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <i class="fas fa-microphone"></i>
+                            Your Response
+                        </h2>
+                        
+                        <div class="recording-section">
+                            <div class="recording-status" id="recordingStatus">
+                                <div class="recording-indicator" id="recordingIndicator" style="display: none;"></div>
+                                <span id="statusText">Ready to record your answer</span>
+                            </div>
+                            
+                            <button class="record-button" id="recordButton">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            
+                            <div class="record-time" id="recordTime">00:00</div>
+                        </div>
+                        
+                        <div class="answer-transcript" id="answerTranscript">
+                            <div class="transcript-placeholder" id="transcriptPlaceholder">
+                                Your answer will appear here as you speak. Start recording to begin.
+                            </div>
+                            <div id="transcriptContent" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel: AI Feedback & Controls -->
+                <div class="right-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <i class="fas fa-robot"></i>
+                            AI Feedback
+                        </h2>
+                        
+                        <div class="ai-feedback">
+                            <div class="ai-header">
+                                <div class="ai-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 700; color: #1e293b;">AI Interviewer</div>
+                                    <div class="ai-typing" id="aiTypingIndicator" style="display: none;">
+                                        <span>Analyzing your response</span>
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feedback-content" id="feedbackContent">
+                                <div class="feedback-placeholder" id="feedbackPlaceholder">
+                                    Complete your answer to receive AI feedback on clarity, content, and delivery.
+                                </div>
+                                <div id="feedbackText" style="display: none;"></div>
+                            </div>
+                            
+                            <div class="scoring-metrics" id="scoringMetrics" style="display: none;">
+                                <div class="metric">
+                                    <div class="metric-score" id="clarityScore">8.5</div>
+                                    <div class="metric-label">Clarity</div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-score" id="contentScore">7.2</div>
+                                    <div class="metric-label">Content</div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 72%;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-score" id="confidenceScore">9.0</div>
+                                    <div class="metric-label">Confidence</div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-score" id="overallScore">8.2</div>
+                                    <div class="metric-label">Overall</div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 82%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <i class="fas fa-cogs"></i>
+                            Interview Controls
+                        </h2>
+                        
+                        <div class="controls">
+                            <button class="action-button secondary" id="skipButton">
+                                <i class="fas fa-forward"></i>
+                                Skip Question
+                            </button>
+                            
+                            <button class="action-button primary" id="nextButton">
+                                <i class="fas fa-arrow-right"></i>
+                                Next Question
+                            </button>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-header">
+                                <div>Interview Progress</div>
+                                <div id="progressText">1/5 Questions</div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Real-Time Feedback Page -->
+        <div id="feedback-page" class="page-content">
+            <div class="feedback-container-single">
+                <!-- Feedback Header -->
+                <div class="feedback-header">
+                    <h1 class="feedback-title">Feedback – Question <span id="feedbackQuestionNumber">1</span></h1>
+                    <div class="question-indicator" id="feedbackInterviewType">Technical Interview</div>
+                </div>
+                
+                <!-- Question Review -->
+                <div class="question-review">
+                    <div class="question-label">Question Asked</div>
+                    <div class="question-text-small" id="feedbackQuestionText">"Can you explain the difference between a list and a tuple in Python, and when you would use each?"</div>
+                </div>
+                
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Relevance</div>
+                            <div class="metric-score-feedback">8/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="relevanceStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar-feedback">
+                            <div class="metric-fill-feedback relevance" id="relevanceBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">How well your answer addressed the question</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Clarity</div>
+                            <div class="metric-score-feedback">6/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="clarityStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar-feedback">
+                            <div class="metric-fill-feedback clarity" id="clarityBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">How clearly you communicated your answer</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-name">Confidence</div>
+                            <div class="metric-score-feedback">7/10</div>
+                        </div>
+                        
+                        <div class="metric-stars" id="confidenceStars">
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star filled fas fa-star"></i>
+                            <i class="star far fa-star"></i>
+                        </div>
+                        
+                        <div class="metric-bar-feedback">
+                            <div class="metric-fill-feedback confidence" id="confidenceBar"></div>
+                        </div>
+                        
+                        <div class="metric-description">Confidence level in your delivery</div>
+                    </div>
+                </div>
+                
+                <!-- Feedback Sections -->
+                <div class="feedback-sections">
+                    <!-- Key Feedback -->
+                    <div class="feedback-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-bullseye"></i>
+                            Key Feedback
+                        </h3>
+                        
+                        <ul class="key-feedback-list" id="keyFeedbackList">
+                            <li>Good explanation of the basic differences between lists and tuples</li>
+                            <li>Clearly mentioned mutability as the key distinction</li>
+                            <li>Could provide more specific use cases for tuples</li>
+                            <li>Try to give concrete examples from your experience</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Suggested Improvement -->
+                    <div class="feedback-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-lightbulb"></i>
+                            Suggested Improvement
+                        </h3>
+                        
+                        <div class="suggestion-box">
+                            <p id="suggestionText">"You could mention immutability in tuples makes them suitable for dictionary keys, and that lists are better for collections that need to change. For example, use tuples for coordinates (x, y) and lists for shopping cart items."</p>
+                        </div>
+                        
+                        <!-- Improvement Tips -->
+                        <div class="improvement-tips">
+                            <div class="tip-card">
+                                <div class="tip-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Add Code Examples</h4>
+                                    <p>Include brief code snippets to illustrate the differences in practice.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Real-World Context</h4>
+                                    <p>Connect your answer to actual projects you've worked on.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Insight -->
+                <div style="display: flex; align-items: center; gap: 15px; background-color: #f0f9ff; border-radius: 12px; padding: 20px; margin-top: 30px; border-left: 4px solid #3b82f6;">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="color: #475569; font-size: 15px;" id="aiInsightText"><strong>AI Insight:</strong> Your answer covered the fundamental differences well. To improve, focus on giving specific examples of when you've used each data structure in real projects. Interviewers appreciate practical experience over theoretical knowledge.</p>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid #e2e8f0;">
+                    <button class="action-button secondary" id="reviewAnswerBtn">
+                        <i class="fas fa-redo"></i>
+                        Review Answer
+                    </button>
+                    
+                    <button class="cta-button" id="nextQuestionFeedbackBtn">
+                        <i class="fas fa-arrow-right"></i>
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Final Results Dashboard -->
+        <div id="results-page" class="page-content">
+            <div class="results-container">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <h1 class="results-title">Interview Summary</h1>
+                    <p class="results-subtitle">Your overall performance analysis and personalized improvement recommendations</p>
+                </div>
+                
+                <!-- Overall Score -->
+                <div class="overall-score-section">
+                    <div class="score-label">Overall Score</div>
+                    
+                    <div class="score-container">
+                        <div class="score-circle" id="scoreCircle">
+                            <div class="score-circle-inner">
+                                <div class="score-number" id="scoreNumber">78</div>
+                                <div class="score-total">/ 100</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-text" id="scoreText">Good Job! Room for improvement</div>
+                </div>
+                
+                <!-- Strengths & Weak Areas -->
+                <div class="assessment-sections">
+                    <!-- Strengths -->
+                    <div class="assessment-card">
+                        <h2 class="assessment-title strengths-title">
+                            <i class="fas fa-check-circle"></i>
+                            Strengths
+                        </h2>
+                        
+                        <ul class="assessment-list" id="strengthsList">
+                            <li>
+                                <div class="assessment-icon strength-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Concept Clarity</div>
+                                    <div class="assessment-item-desc">You demonstrated a strong understanding of core programming concepts and principles.</div>
+                                </div>
+                            </li>
+                            
+                            <li>
+                                <div class="assessment-icon strength-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Logical Flow</div>
+                                    <div class="assessment-item-desc">Your answers were well-structured and followed a logical progression.</div>
+                                </div>
+                            </li>
+                            
+                            <li>
+                                <div class="assessment-icon strength-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Technical Vocabulary</div>
+                                    <div class="assessment-item-desc">You used appropriate technical terminology throughout the interview.</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Weak Areas -->
+                    <div class="assessment-card">
+                        <h2 class="assessment-title weaknesses-title">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Weak Areas
+                        </h2>
+                        
+                        <ul class="assessment-list" id="weaknessesList">
+                            <li>
+                                <div class="assessment-icon weakness-icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Confidence</div>
+                                    <div class="assessment-item-desc">Your delivery showed some hesitation and lack of confidence in certain answers.</div>
+                                </div>
+                            </li>
+                            
+                            <li>
+                                <div class="assessment-icon weakness-icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Example-Based Explanation</div>
+                                    <div class="assessment-item-desc">Could benefit from more concrete examples to illustrate your points.</div>
+                                </div>
+                            </li>
+                            
+                            <li>
+                                <div class="assessment-icon weakness-icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="assessment-text">
+                                    <div class="assessment-item-title">Conciseness</div>
+                                    <div class="assessment-item-desc">Some answers were overly verbose and could be more direct.</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- AI Suggestions -->
+                <div class="suggestions-section">
+                    <h2 class="suggestions-title">
+                        <i class="fas fa-robot"></i>
+                        AI Suggestions for Improvement
+                    </h2>
+                    
+                    <ul class="suggestions-list" id="suggestionsList">
+                        <li class="suggestion-item">
+                            <h4><i class="fas fa-bullseye"></i> Practice Concise Answers</h4>
+                            <p>Work on delivering more direct responses without unnecessary details. Aim to answer the core question first, then elaborate if needed.</p>
+                        </li>
+                        
+                        <li class="suggestion-item">
+                            <h4><i class="fas fa-code"></i> Improve Technical Examples</h4>
+                            <p>Prepare specific examples from your projects that demonstrate technical concepts. Real-world examples make answers more impactful.</p>
+                        </li>
+                        
+                        <li class="suggestion-item">
+                            <h4><i class="fas fa-volume-up"></i> Confidence Building Exercises</h4>
+                            <p>Practice speaking about technical topics aloud. Record yourself and review to identify areas where you sound less confident.</p>
+                        </li>
+                        
+                        <li class="suggestion-item">
+                            <h4><i class="fas fa-clock"></i> Time Management</h4>
+                            <p>Work on delivering complete answers within 2-3 minutes. Practice summarizing complex topics concisely.</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Detailed Metrics -->
+                <div class="metrics-section">
+                    <h2 class="metrics-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Performance Metrics
+                    </h2>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card-small">
+                            <div class="metric-name">Technical Accuracy</div>
+                            <div class="metric-score-small">82%</div>
+                            <div class="metric-bar-small">
+                                <div class="metric-fill-small" style="width: 82%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card-small">
+                            <div class="metric-name">Communication</div>
+                            <div class="metric-score-small">76%</div>
+                            <div class="metric-bar-small">
+                                <div class="metric-fill-small" style="width: 76%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card-small">
+                            <div class="metric-name">Confidence</div>
+                            <div class="metric-score-small">68%</div>
+                            <div class="metric-bar-small">
+                                <div class="metric-fill-small" style="width: 68%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card-small">
+                            <div class="metric-name">Problem-Solving</div>
+                            <div class="metric-score-small">85%</div>
+                            <div class="metric-bar-small">
+                                <div class="metric-fill-small" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 50px;">
+                    <button class="action-button secondary" id="goHomeResultsBtn">
+                        <i class="fas fa-home"></i>
+                        Go Home
+                    </button>
+                    
+                    <button class="cta-button" id="retryInterviewBtn">
+                        <i class="fas fa-redo"></i>
+                        Retry Interview
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Interview History Page -->
+        <div id="history-page" class="page-content">
+            <div class="history-container">
+                <h1 class="history-title">Interview History</h1>
+                <p class="history-subtitle">Track your progress and see how you've improved over time</p>
+                
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Role</th>
+                            <th>Type</th>
+                            <th>Difficulty</th>
+                            <th>Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td>05 Feb 2024</td>
+                            <td>Software Developer</td>
+                            <td>Technical</td>
+                            <td>Medium</td>
+                            <td><span class="score-badge score-high">78</span></td>
+                            <td><button class="view-button view-details-btn" data-id="1">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>01 Feb 2024</td>
+                            <td>Data Scientist</td>
+                            <td>Technical</td>
+                            <td>Hard</td>
+                            <td><span class="score-badge score-medium">65</span></td>
+                            <td><button class="view-button view-details-btn" data-id="2">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>28 Jan 2024</td>
+                            <td>Product Manager</td>
+                            <td>Behavioral</td>
+                            <td>Medium</td>
+                            <td><span class="score-badge score-high">72</span></td>
+                            <td><button class="view-button view-details-btn" data-id="3">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>25 Jan 2024</td>
+                            <td>Software Developer</td>
+                            <td>Technical</td>
+                            <td>Easy</td>
+                            <td><span class="score-badge score-high">85</span></td>
+                            <td><button class="view-button view-details-btn" data-id="4">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>20 Jan 2024</td>
+                            <td>UX Designer</td>
+                            <td>HR</td>
+                            <td>Medium</td>
+                            <td><span class="score-badge score-low">58</span></td>
+                            <td><button class="view-button view-details-btn" data-id="5">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pagination">
+                    <button class="page-button active">1</button>
+                    <button class="page-button">2</button>
+                    <button class="page-button">3</button>
+                    <button class="page-button">Next</button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="action-button primary" id="startNewInterviewHistoryBtn">
+                        <i class="fas fa-plus"></i>
+                        Start New Interview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">InterviewAI</div>
+                <p class="footer-tagline">Real-Time Interview Practice with AI Feedback</p>
+                
+                <div class="footer-features">
+                    <div class="footer-feature">
+                        <i class="fas fa-microphone-alt"></i>
+                        <span>Voice-based practice</span>
+                    </div>
+                    
+                    <div class="footer-feature">
+                        <i class="fas fa-chart-line"></i>
+                        <span>AI feedback & scoring</span>
+                    </div>
+                    
+                    <div class="footer-feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Real-time evaluation</span>
+                    </div>
+                </div>
+                
+                <p class="copyright">© 2023 InterviewAI. All rights reserved. Practice Interviews with AI Feedback.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==============================================
+        // Global State and Configuration
+        // ==============================================
+        
+        // Interview questions data
+        const interviewQuestions = {
+            "software-developer": {
+                "technical": {
+                    "easy": [
+                        "Can you explain the concept of object-oriented programming and its main principles?",
+                        "What is the difference between a list and a tuple in Python?",
+                        "Explain what a variable is in programming.",
+                        "What is a function and why do we use them?",
+                        "Can you name three common data types in programming?"
+                    ],
+                    "medium": [
+                        "Can you explain the concept of object-oriented programming and its main principles? How have you applied these principles in your recent projects?",
+                        "Describe a challenging bug you encountered and how you went about debugging and resolving it. What was your thought process?",
+                        "How do you approach testing your code? What testing methodologies or frameworks are you familiar with?",
+                        "Explain the difference between synchronous and asynchronous programming. When would you use each approach?",
+                        "What are your strategies for staying updated with the latest technologies and best practices in software development?"
+                    ],
+                    "hard": [
+                        "Explain the differences between monolithic and microservices architectures. What are the trade-offs of each approach?",
+                        "Describe how you would design a scalable system for handling millions of concurrent users. What components would you consider?",
+                        "Explain the CAP theorem and its implications for distributed systems design.",
+                        "How would you approach optimizing a slow database query in a production system?",
+                        "Describe a situation where you had to make a technical decision that involved significant trade-offs between speed, cost, and quality."
+                    ]
+                },
+                "hr": {
+                    "easy": [
+                        "Tell me about yourself and your background.",
+                        "Why are you interested in working for our company?",
+                        "What are your greatest strengths?",
+                        "Where do you see yourself in 5 years?",
+                        "Why are you leaving your current job?"
+                    ],
+                    "medium": [
+                        "Tell me about a time you faced a conflict at work and how you handled it.",
+                        "Describe a situation where you had to work under pressure to meet a deadline.",
+                        "Give an example of a time you went above and beyond for a project.",
+                        "How do you handle receiving constructive criticism?",
+                        "Describe your ideal work environment and team culture."
+                    ],
+                    "hard": [
+                        "Tell me about a time you failed at something and what you learned from it.",
+                        "Describe a situation where you had to persuade a team to adopt an approach they were initially resistant to.",
+                        "Give an example of a time you had to make a difficult decision with limited information.",
+                        "How do you prioritize tasks when everything seems equally important?",
+                        "Describe a time you had to adapt to significant changes in a project or company."
+                    ]
+                },
+                "behavioral": {
+                    "easy": [
+                        "Tell me about yourself.",
+                        "What motivates you?",
+                        "How do you handle stress?",
+                        "What is your greatest achievement?",
+                        "What are your hobbies outside of work?"
+                    ],
+                    "medium": [
+                        "Describe a time when you had to work with a difficult team member.",
+                        "Tell me about a time you had to learn something new quickly.",
+                        "Give an example of a goal you set and how you achieved it.",
+                        "Describe a situation where you had to take initiative.",
+                        "Tell me about a time you had to explain a complex concept to someone without technical knowledge."
+                    ],
+                    "hard": [
+                        "Describe a situation where you had to make an ethical decision at work.",
+                        "Tell me about a time you had to lead a team through a challenging period.",
+                        "Give an example of when you had to innovate to solve a problem.",
+                        "Describe a time you had to manage multiple competing priorities.",
+                        "Tell me about a significant mistake you made and how you recovered from it."
+                    ]
+                }
+            }
+        };
+        
+        // Application state
+        const state = {
+            currentPage: 'home',
+            interviewConfig: {
+                role: 'software-developer',
+                type: 'technical',
+                difficulty: 'medium',
+                questionCount: 5
+            },
+            interviewState: {
+                currentQuestionIndex: 0,
+                questions: [],
+                answers: [],
+                scores: [],
+                startTime: null,
+                timerInterval: null,
+                recordingTimer: null,
+                recordingInterval: null,
+                isRecording: false,
+                interviewActive: false
+            },
+            userData: {
+                name: '',
+                email: '',
+                interviewHistory: []
+            }
+        };
+        
+        // ==============================================
+        // Page Navigation Functions
+        // ==============================================
+        
+        // Show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            const targetPage = document.getElementById(`${pageId}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                state.currentPage = pageId;
+                
+                // Update active nav link
+                updateActiveNavLink(pageId);
+                
+                // Initialize page-specific functionality
+                initializePage(pageId);
+            }
+        }
+        
+        // Update active navigation link
+        function updateActiveNavLink(pageId) {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('nav-active');
+                }
+            });
+        }
+        
+        // Initialize page-specific functionality
+        function initializePage(pageId) {
+            switch(pageId) {
+                case 'home':
+                    // Nothing specific needed for home page
+                    break;
+                case 'setup':
+                    initializeSetupPage();
+                    break;
+                case 'question':
+                    initializeQuestionPage();
+                    break;
+                case 'feedback':
+                    initializeFeedbackPage();
+                    break;
+                case 'results':
+                    initializeResultsPage();
+                    break;
+                case 'history':
+                    initializeHistoryPage();
+                    break;
+            }
+        }
+        
+        // ==============================================
+        // Setup Page Functions
+        // ==============================================
+        
+        function initializeSetupPage() {
+            // Radio button interactions
+            const radioOptions = document.querySelectorAll('.radio-option');
+            radioOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in this group
+                    const group = this.closest('.radio-group');
+                    group.querySelectorAll('.radio-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Check the radio input
+                    const radioInput = this.querySelector('.radio-input');
+                    radioInput.checked = true;
+                    
+                    // Update state
+                    if (radioInput.name === 'interviewType') {
+                        state.interviewConfig.type = radioInput.value;
+                    } else if (radioInput.name === 'difficulty') {
+                        state.interviewConfig.difficulty = radioInput.value;
+                    }
+                });
+            });
+            
+            // Question slider functionality
+            const sliderThumb = document.getElementById('sliderThumb');
+            const sliderFill = document.getElementById('sliderFill');
+            const questionValue = document.getElementById('questionValue');
+            const sliderInput = document.getElementById('questionSlider');
+            const sliderTrack = document.querySelector('.slider-track');
+            const sliderMarks = document.querySelectorAll('.slider-mark');
+            
+            // Set initial slider position
+            updateSliderPosition(5);
+            
+            // Click on slider track to move thumb
+            sliderTrack.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
+                let value = Math.round(percent * 4) * 5 + 5;
+                value = Math.max(5, Math.min(25, value)); // Clamp between 5 and 25
+                
+                updateSliderPosition(value);
+                state.interviewConfig.questionCount = value;
+            });
+            
+            // Drag slider thumb
+            let isDragging = false;
+            
+            sliderThumb.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                document.addEventListener('mousemove', handleDrag);
+                document.addEventListener('mouseup', stopDrag);
+            });
+            
+            function handleDrag(e) {
+                if (!isDragging) return;
+                
+                const rect = sliderTrack.getBoundingClientRect();
+                let percent = (e.clientX - rect.left) / rect.width;
+                percent = Math.max(0, Math.min(1, percent)); // Clamp between 0 and 1
+                
+                let value = Math.round(percent * 4) * 5 + 5;
+                value = Math.max(5, Math.min(25, value)); // Clamp between 5 and 25
+                
+                updateSliderPosition(value);
+                state.interviewConfig.questionCount = value;
+            }
+            
+            function stopDrag() {
+                isDragging = false;
+                document.removeEventListener('mousemove', handleDrag);
+                document.removeEventListener('mouseup', stopDrag);
+            }
+            
+            function updateSliderPosition(value) {
+                // Calculate percentage (5, 10, 15, 20, 25)
+                const percent = ((value - 5) / 20) * 100;
+                
+                // Update visual elements
+                sliderThumb.style.left = `calc(${percent}% - 12px)`;
+                sliderFill.style.width = `${percent}%`;
+                questionValue.textContent = value;
+                sliderInput.value = value;
+                
+                // Update active mark
+                sliderMarks.forEach(mark => {
+                    mark.classList.remove('active');
+                    if (parseInt(mark.textContent) === value) {
+                        mark.classList.add('active');
+                    }
+                });
+            }
+            
+            // Role selection
+            const roleSelect = document.getElementById('roleSelect');
+            roleSelect.addEventListener('change', function() {
+                state.interviewConfig.role = this.value;
+            });
+            
+            // Start Interview button
+            const startButton = document.getElementById('startInterviewBtn');
+            startButton.addEventListener('click', function() {
+                // Set up interview questions
+                setupInterviewQuestions();
+                
+                // Navigate to interview page
+                showPage('question');
+            });
+        }
+        
+        // ==============================================
+        // Question Page Functions
+        // ==============================================
+        
+        function initializeQuestionPage() {
+            // Initialize interview state
+            state.interviewState.currentQuestionIndex = 0;
+            state.interviewState.answers = [];
+            state.interviewState.scores = [];
+            state.interviewState.startTime = new Date();
+            state.interviewState.isRecording = false;
+            state.interviewState.interviewActive = true;
+            
+            // Set interview info
+            document.getElementById('currentRole').textContent = 
+                document.getElementById('roleSelect').selectedOptions[0].text;
+            document.getElementById('interviewTypeDisplay').textContent = 
+                state.interviewConfig.type.charAt(0).toUpperCase() + state.interviewConfig.type.slice(1);
+            document.getElementById('difficultyLevelDisplay').textContent = 
+                state.interviewConfig.difficulty.charAt(0).toUpperCase() + state.interviewConfig.difficulty.slice(1);
+            
+            // Start interview timer
+            startInterviewTimer();
+            
+            // Display first question
+            updateQuestionDisplay();
+            
+            // Update progress
+            updateProgress();
+            
+            // Set up event listeners
+            const recordButton = document.getElementById('recordButton');
+            const nextButton = document.getElementById('nextButton');
+            const skipButton = document.getElementById('skipButton');
+            
+            recordButton.addEventListener('click', toggleRecording);
+            nextButton.addEventListener('click', nextQuestion);
+            skipButton.addEventListener('click', skipQuestion);
+        }
+        
+        function setupInterviewQuestions() {
+            // Get questions based on configuration
+            const role = state.interviewConfig.role;
+            const type = state.interviewConfig.type;
+            const difficulty = state.interviewConfig.difficulty;
+            
+            // For demo, use software developer questions if role not found
+            const questionsSource = interviewQuestions[role] || interviewQuestions['software-developer'];
+            const questions = questionsSource[type][difficulty];
+            
+            // Select random questions based on count
+            const questionCount = state.interviewConfig.questionCount;
+            const selectedQuestions = [];
+            
+            // If we have fewer questions than requested, use all available
+            if (questions.length <= questionCount) {
+                selectedQuestions.push(...questions);
+            } else {
+                // Select random questions
+                const shuffled = [...questions].sort(() => 0.5 - Math.random());
+                selectedQuestions.push(...shuffled.slice(0, questionCount));
+            }
+            
+            state.interviewState.questions = selectedQuestions;
+        }
+        
+        function startInterviewTimer() {
+            // Clear any existing timer
+            if (state.interviewState.timerInterval) {
+                clearInterval(state.interviewState.timerInterval);
+            }
+            
+            let seconds = 0;
+            state.interviewState.timerInterval = setInterval(() => {
+                seconds++;
+                const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('interviewTimer').textContent = `${minutes}:${secs}`;
+            }, 1000);
+        }
+        
+        function updateQuestionDisplay() {
+            const currentIndex = state.interviewState.currentQuestionIndex;
+            const questions = state.interviewState.questions;
+            
+            if (currentIndex < questions.length) {
+                document.getElementById('questionNumber').textContent = 
+                    `Question ${currentIndex + 1} of ${questions.length}`;
+                document.getElementById('currentQuestion').textContent = questions[currentIndex];
+                
+                // Update progress bar
+                const progressPercentage = ((currentIndex + 1) / questions.length) * 100;
+                document.getElementById('progressFill').style.width = `${progressPercentage}%`;
+                document.getElementById('progressText').textContent = 
+                    `${currentIndex + 1}/${questions.length} Questions`;
+                
+                // Reset answer area
+                resetAnswerArea();
+                
+                // Update next button text if last question
+                const nextButton = document.getElementById('nextButton');
+                if (currentIndex === questions.length - 1) {
+                    nextButton.innerHTML = '<i class="fas fa-flag-checkered"></i> Finish Interview';
+                } else {
+                    nextButton.innerHTML = '<i class="fas fa-arrow-right"></i> Next Question';
+                }
+            } else {
+                // Interview is complete
+                finishInterview();
+            }
+        }
+        
+        function resetAnswerArea() {
+            // Stop any active recording
+            if (state.interviewState.isRecording) {
+                toggleRecording();
+            }
+            
+            // Reset UI
+            const recordButton = document.getElementById('recordButton');
+            recordButton.classList.remove('recording');
+            recordButton.innerHTML = '<i class="fas fa-microphone"></i>';
+            document.getElementById('recordingIndicator').style.display = 'none';
+            document.getElementById('statusText').textContent = 'Ready to record your answer';
+            document.getElementById('recordTime').textContent = '00:00';
+            
+            // Reset transcript
+            document.getElementById('transcriptPlaceholder').style.display = 'block';
+            document.getElementById('transcriptContent').style.display = 'none';
+            document.getElementById('transcriptContent').innerHTML = '';
+            
+            // Reset feedback
+            document.getElementById('feedbackPlaceholder').style.display = 'block';
+            document.getElementById('feedbackText').style.display = 'none';
+            document.getElementById('feedbackText').innerHTML = '';
+            document.getElementById('scoringMetrics').style.display = 'none';
+            document.getElementById('aiTypingIndicator').style.display = 'none';
+        }
+        
+        function toggleRecording() {
+            if (!state.interviewState.interviewActive) return;
+            
+            const recordButton = document.getElementById('recordButton');
+            const recordingIndicator = document.getElementById('recordingIndicator');
+            const statusText = document.getElementById('statusText');
+            const recordTimeElement = document.getElementById('recordTime');
+            const transcriptPlaceholder = document.getElementById('transcriptPlaceholder');
+            const transcriptContent = document.getElementById('transcriptContent');
+            
+            if (!state.interviewState.isRecording) {
+                // Start recording
+                state.interviewState.isRecording = true;
+                recordButton.classList.add('recording');
+                recordButton.innerHTML = '<i class="fas fa-stop"></i>';
+                recordingIndicator.style.display = 'block';
+                statusText.textContent = 'Recording your answer';
+                
+                // Start recording timer
+                state.interviewState.recordingTimer = 0;
+                state.interviewState.recordingInterval = setInterval(() => {
+                    state.interviewState.recordingTimer++;
+                    const minutes = Math.floor(state.interviewState.recordingTimer / 60).toString().padStart(2, '0');
+                    const seconds = (state.interviewState.recordingTimer % 60).toString().padStart(2, '0');
+                    recordTimeElement.textContent = `${minutes}:${seconds}`;
+                }, 1000);
+                
+                // Hide placeholder and show transcript area
+                transcriptPlaceholder.style.display = 'none';
+                transcriptContent.style.display = 'block';
+                transcriptContent.innerHTML = '<em>Listening...</em>';
+                
+                // Simulate speech recognition
+                setTimeout(() => {
+                    // Generate a sample answer based on the question
+                    const currentQuestion = state.interviewState.questions[state.interviewState.currentQuestionIndex];
+                    const sampleAnswer = generateSampleAnswer(currentQuestion);
+                    transcriptContent.innerHTML = sampleAnswer;
+                    
+                    // Store the answer
+                    state.interviewState.answers[state.interviewState.currentQuestionIndex] = sampleAnswer;
+                }, 1000);
+                
+            } else {
+                // Stop recording
+                state.interviewState.isRecording = false;
+                recordButton.classList.remove('recording');
+                recordButton.innerHTML = '<i class="fas fa-microphone"></i>';
+                recordingIndicator.style.display = 'none';
+                statusText.textContent = 'Answer recorded. Processing feedback...';
+                
+                // Stop recording timer
+                clearInterval(state.interviewState.recordingInterval);
+                
+                // Show AI feedback after a delay
+                setTimeout(showAIFeedback, 1500);
+            }
+        }
+        
+        function generateSampleAnswer(question) {
+            // Generate a sample answer based on the question
+            if (question.includes('object-oriented') || question.includes('OOP')) {
+                return 'Object-oriented programming is a programming paradigm based on the concept of objects, which can contain data and code. The main principles are encapsulation, inheritance, polymorphism, and abstraction. In my recent project, I applied encapsulation by creating classes with private fields and public methods, used inheritance to create specialized classes from a base class, implemented polymorphism through method overriding, and used abstraction to hide complex implementation details.';
+            } else if (question.includes('list') && question.includes('tuple')) {
+                return 'The main difference between lists and tuples in Python is that lists are mutable while tuples are immutable. Lists are defined with square brackets and tuples with parentheses. Lists are typically used for collections of items that may change, while tuples are used for fixed collections. For example, I would use a list for shopping cart items that can be added or removed, and a tuple for coordinates (x, y) that should remain constant.';
+            } else if (question.includes('bug') || question.includes('debug')) {
+                return 'I once encountered a bug where our application was crashing intermittently under heavy load. I started by analyzing the logs to identify patterns, then used debugging tools to isolate the issue. I discovered it was a race condition in a multi-threaded section of code. I implemented proper synchronization using locks and tested the fix thoroughly under simulated load conditions before deploying to production.';
+            } else {
+                return 'This is a sample answer to demonstrate how the system works. In a real interview, I would provide a more detailed response based on my actual experience and knowledge. I would structure my answer by first addressing the core question, then providing specific examples from my work experience, and finally summarizing the key points.';
+            }
+        }
+        
+        function showAIFeedback() {
+            const feedbackPlaceholder = document.getElementById('feedbackPlaceholder');
+            const feedbackText = document.getElementById('feedbackText');
+            const scoringMetrics = document.getElementById('scoringMetrics');
+            const aiTypingIndicator = document.getElementById('aiTypingIndicator');
+            const statusText = document.getElementById('statusText');
+            
+            // Hide placeholder and show feedback
+            feedbackPlaceholder.style.display = 'none';
+            feedbackText.style.display = 'block';
+            scoringMetrics.style.display = 'grid';
+            
+            // Show typing indicator
+            aiTypingIndicator.style.display = 'flex';
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                aiTypingIndicator.style.display = 'none';
+                
+                // Generate feedback based on the question
+                const currentQuestion = state.interviewState.questions[state.interviewState.currentQuestionIndex];
+                const feedback = generateFeedback(currentQuestion);
+                
+                // Set feedback text
+                feedbackText.innerHTML = feedback.text;
+                
+                // Update scores
+                document.getElementById('clarityScore').textContent = feedback.scores.clarity;
+                document.getElementById('contentScore').textContent = feedback.scores.content;
+                document.getElementById('confidenceScore').textContent = feedback.scores.confidence;
+                document.getElementById('overallScore').textContent = feedback.scores.overall;
+                
+                // Update score bars
+                document.querySelectorAll('.metric-fill')[0].style.width = `${feedback.scores.clarity * 10}%`;
+                document.querySelectorAll('.metric-fill')[1].style.width = `${feedback.scores.content * 10}%`;
+                document.querySelectorAll('.metric-fill')[2].style.width = `${feedback.scores.confidence * 10}%`;
+                document.querySelectorAll('.metric-fill')[3].style.width = `${feedback.scores.overall * 10}%`;
+                
+                // Store the score
+                state.interviewState.scores[state.interviewState.currentQuestionIndex] = {
+                    clarity: feedback.scores.clarity,
+                    content: feedback.scores.content,
+                    confidence: feedback.scores.confidence,
+                    overall: feedback.scores.overall
+                };
+                
+                statusText.textContent = 'Feedback ready!';
+            }, 2000);
+        }
+        
+        function generateFeedback(question) {
+            // Generate feedback based on the question
+            let feedback = '';
+            let scores = {
+                clarity: (7 + Math.random() * 2).toFixed(1),
+                content: (6.5 + Math.random() * 2).toFixed(1),
+                confidence: (7.5 + Math.random() * 1.5).toFixed(1),
+                overall: (7 + Math.random() * 2).toFixed(1)
+            };
+            
+            if (question.includes('object-oriented') || question.includes('OOP')) {
+                feedback = `
+                    <p><strong>Good answer! Here's my feedback:</strong></p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li style="margin-bottom: 8px;">You clearly explained OOP concepts with accurate definitions of the four main principles.</li>
+                        <li style="margin-bottom: 8px;">Good use of a specific project example to demonstrate practical application.</li>
+                        <li style="margin-bottom: 8px;">Your answer was well-structured and easy to follow.</li>
+                        <li style="margin-bottom: 8px;">Consider adding more detail about how polymorphism specifically helped in your project.</li>
+                        <li>Try to keep your answer within the recommended 2-3 minute timeframe.</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #3b82f6; font-weight: 600;">Overall, this is a strong answer that demonstrates good technical knowledge!</p>
+                `;
+            } else if (question.includes('list') && question.includes('tuple')) {
+                feedback = `
+                    <p><strong>Well done! Here's my analysis:</strong></p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li style="margin-bottom: 8px;">You correctly identified mutability as the key difference between lists and tuples.</li>
+                        <li style="margin-bottom: 8px;">Good use of practical examples (shopping cart vs coordinates).</li>
+                        <li style="margin-bottom: 8px;">You could mention that tuples can be used as dictionary keys while lists cannot.</li>
+                        <li style="margin-bottom: 8px;">Consider discussing performance implications - tuples are generally faster than lists.</li>
+                        <li>Your answer was clear but could be more concise.</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #3b82f6; font-weight: 600;">Solid understanding of Python data structures demonstrated!</p>
+                `;
+            } else {
+                feedback = `
+                    <p><strong>Good answer! Here's my feedback:</strong></p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li style="margin-bottom: 8px;">Your answer was relevant to the question asked.</li>
+                        <li style="margin-bottom: 8px;">Good structure with clear beginning, middle, and end.</li>
+                        <li style="margin-bottom: 8px;">You demonstrated good communication skills.</li>
+                        <li style="margin-bottom: 8px;">Consider adding more specific examples from your experience.</li>
+                        <li>Work on speaking with more confidence and fewer filler words.</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #3b82f6; font-weight: 600;">Keep practicing to improve your interview skills!</p>
+                `;
+            }
+            
+            return { text: feedback, scores: scores };
+        }
+        
+        function nextQuestion() {
+            const currentIndex = state.interviewState.currentQuestionIndex;
+            const questions = state.interviewState.questions;
+            
+            // Store the current answer if not already stored
+            if (!state.interviewState.answers[currentIndex]) {
+                state.interviewState.answers[currentIndex] = document.getElementById('transcriptContent').textContent || "No answer provided";
+            }
+            
+            if (currentIndex < questions.length - 1) {
+                // Move to next question
+                state.interviewState.currentQuestionIndex++;
+                updateQuestionDisplay();
+            } else {
+                // End of interview - go to feedback page for the last question first
+                showFeedbackPage();
+            }
+        }
+        
+        function skipQuestion() {
+            const currentIndex = state.interviewState.currentQuestionIndex;
+            const questions = state.interviewState.questions;
+            
+            // Mark as skipped
+            state.interviewState.answers[currentIndex] = "Question skipped";
+            state.interviewState.scores[currentIndex] = {
+                clarity: 0,
+                content: 0,
+                confidence: 0,
+                overall: 0
+            };
+            
+            if (currentIndex < questions.length - 1) {
+                // Move to next question
+                state.interviewState.currentQuestionIndex++;
+                updateQuestionDisplay();
+            } else {
+                // End of interview - go to feedback page
+                showFeedbackPage();
+            }
+        }
+        
+        function updateProgress() {
+            const currentIndex = state.interviewState.currentQuestionIndex;
+            const questions = state.interviewState.questions;
+            
+            const progressPercentage = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progressPercentage}%`;
+            document.getElementById('progressText').textContent = `${currentIndex + 1}/${questions.length} Questions`;
+        }
+        
+        function finishInterview() {
+            // Stop timers
+            clearInterval(state.interviewState.timerInterval);
+            if (state.interviewState.recordingInterval) {
+                clearInterval(state.interviewState.recordingInterval);
+            }
+            
+            state.interviewState.interviewActive = false;
+            
+            // Calculate overall score
+            let totalScore = 0;
+            let answeredQuestions = 0;
+            
+            state.interviewState.scores.forEach(score => {
+                if (score && score.overall > 0) {
+                    totalScore += parseFloat(score.overall);
+                    answeredQuestions++;
+                }
+            });
+            
+            const overallScore = answeredQuestions > 0 ? Math.round(totalScore / answeredQuestions * 10) : 0;
+            
+            // Save interview to history
+            const interviewRecord = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                role: document.getElementById('roleSelect').selectedOptions[0].text,
+                type: state.interviewConfig.type,
+                difficulty: state.interviewConfig.difficulty,
+                score: overallScore,
+                questions: state.interviewState.questions.length,
+                duration: document.getElementById('interviewTimer').textContent
+            };
+            
+            state.userData.interviewHistory.unshift(interviewRecord);
+            
+            // Navigate to results page
+            showPage('results');
+        }
+        
+        // ==============================================
+        // Feedback Page Functions
+        // ==============================================
+        
+        function showFeedbackPage() {
+            // Update feedback page with current question data
+            const currentIndex = state.interviewState.currentQuestionIndex;
+            const questions = state.interviewState.questions;
+            
+            document.getElementById('feedbackQuestionNumber').textContent = currentIndex + 1;
+            document.getElementById('feedbackQuestionText').textContent = `"${questions[currentIndex]}"`;
+            document.getElementById('feedbackInterviewType').textContent = 
+                state.interviewConfig.type.charAt(0).toUpperCase() + state.interviewConfig.type.slice(1) + ' Interview';
+            
+            // Get scores for this question
+            let scores = state.interviewState.scores[currentIndex];
+            if (!scores) {
+                // Generate default scores if not available
+                scores = {
+                    clarity: (6 + Math.random() * 3).toFixed(1),
+                    content: (6 + Math.random() * 3).toFixed(1),
+                    confidence: (6 + Math.random() * 3).toFixed(1),
+                    overall: (6 + Math.random() * 3).toFixed(1)
+                };
+            }
+            
+            // Update scores on feedback page
+            document.querySelector('.metric-score-feedback').textContent = `${Math.round(scores.content)}/10`;
+            document.querySelectorAll('.metric-score-feedback')[1].textContent = `${Math.round(scores.clarity)}/10`;
+            document.querySelectorAll('.metric-score-feedback')[2].textContent = `${Math.round(scores.confidence)}/10`;
+            
+            // Update stars
+            updateStars(Math.round(scores.content / 2), 'relevance');
+            updateStars(Math.round(scores.clarity / 2), 'clarity');
+            updateStars(Math.round(scores.confidence / 2), 'confidence');
+            
+            // Update bars
+            document.getElementById('relevanceBar').style.width = `${scores.content * 10}%`;
+            document.getElementById('clarityBar').style.width = `${scores.clarity * 10}%`;
+            document.getElementById('confidenceBar').style.width = `${scores.confidence * 10}%`;
+            
+            // Generate feedback
+            const feedback = generateFeedback(questions[currentIndex]);
+            document.getElementById('keyFeedbackList').innerHTML = '';
+            
+            // Parse the feedback text to extract bullet points
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(feedback.text, 'text/html');
+            const listItems = doc.querySelectorAll('li');
+            
+            listItems.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.textContent;
+                document.getElementById('keyFeedbackList').appendChild(li);
+            });
+            
+            // Set suggestion text
+            if (questions[currentIndex].includes('list') && questions[currentIndex].includes('tuple')) {
+                document.getElementById('suggestionText').textContent = '"You could mention immutability in tuples makes them suitable for dictionary keys, and that lists are better for collections that need to change. For example, use tuples for coordinates (x, y) and lists for shopping cart items."';
+                document.getElementById('aiInsightText').innerHTML = '<strong>AI Insight:</strong> Your answer covered the fundamental differences well. To improve, focus on giving specific examples of when you\'ve used each data structure in real projects. Interviewers appreciate practical experience over theoretical knowledge.';
+            } else if (questions[currentIndex].includes('object-oriented') || questions[currentIndex].includes('OOP')) {
+                document.getElementById('suggestionText').textContent = '"You could provide a more concrete example of how you used inheritance in a recent project, such as creating different types of payment processors that all inherit from a base PaymentProcessor class."';
+                document.getElementById('aiInsightText').innerHTML = '<strong>AI Insight:</strong> Good explanation of OOP principles. Consider discussing design patterns that use these principles, like Factory or Strategy patterns, to show deeper understanding.';
+            } else {
+                document.getElementById('suggestionText').textContent = '"Try to structure your answers using the STAR method (Situation, Task, Action, Result) for behavioral questions, which helps provide clear and comprehensive responses."';
+                document.getElementById('aiInsightText').innerHTML = '<strong>AI Insight:</strong> Good foundation. Work on being more specific with examples and quantifying your achievements when possible (e.g., "improved performance by 20%" instead of "made it faster").';
+            }
+            
+            // Show the feedback page
+            showPage('feedback');
+        }
+        
+        function initializeFeedbackPage() {
+            // Next Question button on feedback page
+            const nextButton = document.getElementById('nextQuestionFeedbackBtn');
+            nextButton.addEventListener('click', function() {
+                const currentIndex = state.interviewState.currentQuestionIndex;
+                const questions = state.interviewState.questions;
+                
+                if (currentIndex < questions.length - 1) {
+                    // Move to next question
+                    state.interviewState.currentQuestionIndex++;
+                    showPage('question');
+                    updateQuestionDisplay();
+                } else {
+                    // End of interview
+                    finishInterview();
+                }
+            });
+            
+            // Review Answer button
+            const reviewButton = document.getElementById('reviewAnswerBtn');
+            reviewButton.addEventListener('click', function() {
+                // Go back to the question page
+                showPage('question');
+            });
+            
+            // Animate metric bars
+            animateFeedbackBars();
+        }
+        
+        function updateStars(numStars, metric) {
+            const starsContainer = document.getElementById(`${metric}Stars`);
+            const stars = starsContainer.querySelectorAll('.star');
+            
+            // Update stars
+            stars.forEach((star, index) => {
+                if (index < numStars) {
+                    star.classList.add('filled');
+                    star.classList.remove('far');
+                    star.classList.add('fas');
+                } else {
+                    star.classList.remove('filled');
+                    star.classList.add('far');
+                    star.classList.remove('fas');
+                }
+            });
+        }
+        
+        function animateFeedbackBars() {
+            // Set initial width to 0
+            const bars = document.querySelectorAll('.metric-fill-feedback');
+            bars.forEach(bar => {
+                const computedStyle = window.getComputedStyle(bar);
+                const targetWidth = computedStyle.width;
+                bar.style.width = '0%';
+                
+                // Animate to target width
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        }
+        
+        // ==============================================
+        // Results Page Functions
+        // ==============================================
+        
+        function initializeResultsPage() {
+            // Calculate overall score
+            let totalScore = 0;
+            let answeredQuestions = 0;
+            
+            state.interviewState.scores.forEach(score => {
+                if (score && score.overall > 0) {
+                    totalScore += parseFloat(score.overall);
+                    answeredQuestions++;
+                }
+            });
+            
+            const overallScore = answeredQuestions > 0 ? Math.round(totalScore / answeredQuestions * 10) : 0;
+            
+            // Animate score circle
+            animateScoreCircle(overallScore);
+            
+            // Update score text
+            let scoreText = '';
+            if (overallScore >= 80) {
+                scoreText = 'Excellent Performance!';
+            } else if (overallScore >= 70) {
+                scoreText = 'Good Job! Room for improvement';
+            } else if (overallScore >= 60) {
+                scoreText = 'Fair Performance. Keep practicing';
+            } else {
+                scoreText = 'Needs Improvement. Practice more';
+            }
+            document.getElementById('scoreText').textContent = scoreText;
+            
+            // Update detailed metrics
+            let techAccuracy = 0, communication = 0, confidence = 0, problemSolving = 0;
+            
+            state.interviewState.scores.forEach(score => {
+                if (score) {
+                    techAccuracy += parseFloat(score.content);
+                    communication += parseFloat(score.clarity);
+                    confidence += parseFloat(score.confidence);
+                    problemSolving += parseFloat(score.overall);
+                }
+            });
+            
+            const count = answeredQuestions > 0 ? answeredQuestions : 1;
+            techAccuracy = Math.round(techAccuracy / count * 10);
+            communication = Math.round(communication / count * 10);
+            confidence = Math.round(confidence / count * 10);
+            problemSolving = Math.round(problemSolving / count * 10);
+            
+            document.querySelectorAll('.metric-score-small')[0].textContent = `${techAccuracy}%`;
+            document.querySelectorAll('.metric-score-small')[1].textContent = `${communication}%`;
+            document.querySelectorAll('.metric-score-small')[2].textContent = `${confidence}%`;
+            document.querySelectorAll('.metric-score-small')[3].textContent = `${problemSolving}%`;
+            
+            document.querySelectorAll('.metric-fill-small')[0].style.width = `${techAccuracy}%`;
+            document.querySelectorAll('.metric-fill-small')[1].style.width = `${communication}%`;
+            document.querySelectorAll('.metric-fill-small')[2].style.width = `${confidence}%`;
+            document.querySelectorAll('.metric-fill-small')[3].style.width = `${problemSolving}%`;
+            
+            // Animate metric bars
+            animateResultsMetricBars();
+            
+            // Set up event listeners
+            const retryButton = document.getElementById('retryInterviewBtn');
+            const goHomeButton = document.getElementById('goHomeResultsBtn');
+            
+            retryButton.addEventListener('click', function() {
+                showPage('setup');
+            });
+            
+            goHomeButton.addEventListener('click', function() {
+                showPage('home');
+            });
+        }
+        
+        function animateScoreCircle(targetScore) {
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreNumber = document.getElementById('scoreNumber');
+            const percent = targetScore; // 78%
+            
+            // Set CSS variable for animation
+            scoreCircle.style.setProperty('--score-percent', percent);
+            
+            // Reset transform to 0
+            scoreCircle.style.transform = 'rotate(0deg)';
+            
+            // Animate to actual score
+            setTimeout(() => {
+                scoreCircle.style.transition = 'transform 2s ease-out';
+                scoreCircle.style.transform = `rotate(${percent * 3.6}deg)`;
+            }, 500);
+            
+            // Animate score number counter
+            animateScoreCounter(targetScore);
+        }
+        
+        function animateScoreCounter(targetScore) {
+            const scoreElement = document.getElementById('scoreNumber');
+            let currentScore = 0;
+            const increment = targetScore / 50; // 50 steps
+            const timer = setInterval(() => {
+                currentScore += increment;
+                if (currentScore >= targetScore) {
+                    currentScore = targetScore;
+                    clearInterval(timer);
+                }
+                scoreElement.textContent = Math.round(currentScore);
+            }, 40);
+        }
+        
+        function animateResultsMetricBars() {
+            const metricBars = document.querySelectorAll('.metric-fill-small');
+            metricBars.forEach(bar => {
+                const computedStyle = window.getComputedStyle(bar);
+                const targetWidth = computedStyle.width;
+                bar.style.width = '0%';
+                
+                // Animate to target width
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = targetWidth;
+                }, 800);
+            });
+        }
+        
+        // ==============================================
+        // History Page Functions
+        // ==============================================
+        
+        function initializeHistoryPage() {
+            // Populate history table
+            const tableBody = document.getElementById('historyTableBody');
+            tableBody.innerHTML = '';
+            
+            state.userData.interviewHistory.forEach(record => {
+                const row = document.createElement('tr');
+                
+                // Determine score badge class
+                let scoreClass = 'score-medium';
+                if (record.score >= 75) {
+                    scoreClass = 'score-high';
+                } else if (record.score < 60) {
+                    scoreClass = 'score-low';
+                }
+                
+                row.innerHTML = `
+                    <td>${record.date}</td>
+                    <td>${record.role}</td>
+                    <td>${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</td>
+                    <td>${record.difficulty.charAt(0).toUpperCase() + record.difficulty.slice(1)}</td>
+                    <td><span class="score-badge ${scoreClass}">${record.score}</span></td>
+                    <td><button class="view-button view-details-btn" data-id="${record.id}">View Details</button></td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Add event listeners to view buttons
+            const viewButtons = document.querySelectorAll('.view-details-btn');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const interviewId = this.getAttribute('data-id');
+                    viewInterviewDetails(interviewId);
+                });
+            });
+            
+            // Add event listener to pagination buttons
+            const pageButtons = document.querySelectorAll('.page-button');
+            pageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    pageButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Start New Interview button
+            const startNewButton = document.getElementById('startNewInterviewHistoryBtn');
+            startNewButton.addEventListener('click', function() {
+                showPage('setup');
+            });
+        }
+        
+        function viewInterviewDetails(interviewId) {
+            // In a real app, this would show detailed results for a specific interview
+            alert(`Viewing details for interview ${interviewId}. This would show the full interview transcript, questions, and detailed feedback in a real application.`);
+            
+            // For demo, just show the results page
+            showPage('results');
+        }
+        
+        // ==============================================
+        // Event Listeners Setup
+        // ==============================================
+        
+        // Set up event listeners when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Logo click to go home
+            document.getElementById('goToHome').addEventListener('click', function() {
+                showPage('home');
+            });
+            
+            // Start Interview button on home page
+            document.getElementById('startInterviewHome').addEventListener('click', function() {
+                showPage('setup');
+            });
+            
+            // Login/Signup buttons
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                alert('Login functionality would be implemented here. For demo, you can proceed without logging in.');
+            });
+            
+            document.getElementById('signupBtn').addEventListener('click', function() {
+                alert('Sign up functionality would be implemented here. For demo, you can proceed without signing up.');
+            });
+            
+            // Start with home page
+            showPage('home');
+            
+            // Add some default history data
+            state.userData.interviewHistory = [
+                {
+                    id: 1,
+                    date: '05 Feb 2024',
+                    role: 'Software Developer',
+                    type: 'technical',
+                    difficulty: 'medium',
+                    score: 78,
+                    questions: 5,
+                    duration: '05:30'
+                },
+                {
+                    id: 2,
+                    date: '01 Feb 2024',
+                    role: 'Data Scientist',
+                    type: 'technical',
+                    difficulty: 'hard',
+                    score: 65,
+                    questions: 5,
+                    duration: '07:15'
+                },
+                {
+                    id: 3,
+                    date: '28 Jan 2024',
+                    role: 'Product Manager',
+                    type: 'behavioral',
+                    difficulty: 'medium',
+                    score: 72,
+                    questions: 5,
+                    duration: '06:45'
+                },
+                {
+                    id: 4,
+                    date: '25 Jan 2024',
+                    role: 'Software Developer',
+                    type: 'technical',
+                    difficulty: 'easy',
+                    score: 85,
+                    questions: 5,
+                    duration: '04:20'
+                },
+                {
+                    id: 5,
+                    date: '20 Jan 2024',
+                    role: 'UX Designer',
+                    type: 'hr',
+                    difficulty: 'medium',
+                    score: 58,
+                    questions: 5,
+                    duration: '08:10'
+                }
+            ];
+        });
+    </script>
+</body>
+</html>
